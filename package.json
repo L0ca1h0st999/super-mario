@@ -1,5 +1,5 @@
 {
-  "name": "super-mario-clone",
+  "name": "super-mario",
   "version": "1.0.0",
   "description": "A lightweight HTML5 Canvas remake of the classic Super Mario Bros World 1-1 (educational project)",
   "type": "module",

@@ -29,4 +29,4 @@ http.createServer(async (req, res) => {
     res.writeHead(404);
     res.end('Not Found');
   }
-}).listen(PORT, () => console.log(`Super Mario clone running at http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`Super Mario running at http://localhost:${PORT}`));

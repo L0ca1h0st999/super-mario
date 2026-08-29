@@ -296,7 +296,7 @@ export class Renderer {
     ctx.fillStyle = PAL.brickDark;
     ctx.fillRect(28, 40, 200, 2); ctx.fillRect(28, 102, 200, 2);
     const title1 = 'SUPER';
-    const title2 = 'MARIO CLONE';
+    const title2 = 'MARIO';
     drawText(ctx, title1, (VIEW_W - textWidth(title1, 3)) / 2, 48, PAL.coin, 3);
     drawText(ctx, title2, (VIEW_W - textWidth(title2, 2)) / 2, 76, PAL.white, 2);
     drawText(ctx, '2026 FAN REMAKE', (VIEW_W - textWidth('2026 FAN REMAKE', 1)) / 2, 112, '#aaa');
