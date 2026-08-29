@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Mario Clone — World 1-1</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; background: #1a1a1a; color: #ddd;
+    font-family: "Courier New", monospace; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  h1 { font-size: 16px; margin: 12px 0 4px; letter-spacing: 2px; }
+  #game {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #5c94fc;
+    border: 4px solid #444;
+    outline: 2px solid #000;
+    margin-top: 8px;
+  }
+  .help { font-size: 13px; line-height: 1.7; margin: 14px 0 24px; text-align: center; }
+  .help b { color: #ffd83d; }
+  kbd {
+    background: #333; border: 1px solid #666; border-bottom-width: 3px;
+    border-radius: 3px; padding: 1px 6px; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+  <h1>SUPER MARIO CLONE</h1>
+  <canvas id="game" width="256" height="240"></canvas>
+  <div class="help">
+    <div><b>移动 / Move</b>: <kbd>←</kbd> <kbd>→</kbd> &nbsp; <b>跳 / Jump</b>: <kbd>Z</kbd> / <kbd>Space</kbd> / <kbd>↑</kbd> &nbsp; <b>跑 / Run</b>: <kbd>X</kbd> / <kbd>Shift</kbd></div>
+    <div><b>开始暂停 / Start &amp; Pause</b>: <kbd>Enter</kbd> &nbsp;|&nbsp; 按 P 键静音 / <kbd>P</kbd> mute</div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
