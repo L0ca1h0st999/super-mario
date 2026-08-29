@@ -9,10 +9,10 @@ export function overlap(a, b) {
 export function moveX(e, level) {
   e.x += e.vx;
   const top = Math.floor(e.y / TILE);
-  const bottom = Math.floor((e.y + e.h - 1) / TILE);
+  const bottom = Math.floor((e.y + e.h - 0.01) / TILE);
   let hit = false;
   if (e.vx > 0) {
-    const col = Math.floor((e.x + e.w - 1) / TILE);
+    const col = Math.floor((e.x + e.w - 0.01) / TILE);
     for (let ty = top; ty <= bottom; ty++) {
       if (level.isSolid(col, ty)) { e.x = col * TILE - e.w; hit = true; break; }
     }
@@ -32,9 +32,9 @@ export function moveY(e, level) {
   e.y += e.vy;
   e.grounded = false;
   const left = Math.floor(e.x / TILE);
-  const right = Math.floor((e.x + e.w - 1) / TILE);
+  const right = Math.floor((e.x + e.w - 0.01) / TILE);
   if (e.vy > 0) {
-    const row = Math.floor((e.y + e.h - 1) / TILE);
+    const row = Math.floor((e.y + e.h) / TILE); // touching counts as grounded
     for (let tx = left; tx <= right; tx++) {
       if (level.isSolid(tx, row)) {
         e.y = row * TILE - e.h;
