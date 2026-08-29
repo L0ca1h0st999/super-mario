@@ -246,6 +246,7 @@ export class Renderer {
     drawText(ctx, '1-1', 152, 16, PAL.white);
     drawText(ctx, 'TIME', 208, 8, PAL.white);
     drawText(ctx, pad(game.time, 3), 212, 16, PAL.white);
+    if (this.muted) drawText(ctx, 'MUTE', 210, 28, '#f88');
   }
 
   drawBlack(game, ui) {

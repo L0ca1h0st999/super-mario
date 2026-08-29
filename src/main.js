@@ -15,17 +15,26 @@ const renderer = new Renderer(ctx);
 const input = new Input();
 const audio = new AudioSys();
 
+// Web Audio must be created/resumed inside a user-gesture handler.
+addEventListener('keydown', () => audio.unlock());
+addEventListener('pointerdown', () => audio.unlock());
+
 let ui = 'title';     // 'title' | 'game'
 let paused = false;
 
 function startGame() {
+  audio.unlock();
   game.newGame();
   ui = 'game';
   paused = false;
 }
 
 function handleUiKeys() {
-  if (input.muteEdge) { audio.toggleMute(); input.muteEdge = false; }
+  if (input.muteEdge) {
+    input.muteEdge = false;
+    audio.unlock();       // P may be the first key ever pressed
+    audio.toggleMute();
+  }
   if (input.startEdge) {
     input.startEdge = false;
     if (ui === 'title') startGame();
@@ -33,9 +42,8 @@ function handleUiKeys() {
     else if (game.state === 'clear' && game.clearTimer > 240) { audio.stopMusic(); ui = 'title'; }
     else if (game.state === 'play') paused = !paused;
   }
-  input.startEdge = false;
-  input.jumpEdge = false;
-  input.anyKeyEdge = undefined;
+  // NOTE: jumpEdge is NOT cleared here — keydowns land between frames and
+  // frameInput() is the single consumer of that edge.
 }
 
 // React to simulation events with sound.
@@ -79,6 +87,7 @@ function step() {
 }
 
 function render() {
+  renderer.muted = audio.muted;
   if (ui === 'title') { renderer.drawTitle(); return; }
   let mode = 'game';
   if (game.state === 'ready') mode = 'ready';
