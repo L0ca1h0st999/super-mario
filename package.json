@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node serve.js",
-    "test": "node --test tests/"
+    "test": "node --test"
   },
   "keywords": ["mario", "html5", "canvas", "game", "retro"],
   "license": "MIT"

@@ -126,8 +126,9 @@ export class Game {
     // pit death
     if (m.y > this.level.h * TILE + 16) { this.die(true); return; }
 
-    // flag pole
-    if (m.x + m.w >= this.level.flagX * TILE + 4) { this.startFlag(); return; }
+    // flag pole: touching the pole column counts (the solid base block stops
+    // a grounded mario exactly at the column edge)
+    if (m.x + m.w >= this.level.flagX * TILE) { this.startFlag(); return; }
 
     this.updateEntities(input);
     this.updateCamera();
